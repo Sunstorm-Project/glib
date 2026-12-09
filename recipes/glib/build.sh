@@ -18,7 +18,8 @@ build_glib() {
 
     download "${URL}" "${SOURCES}/glib-${VERSION}.tar.xz"
     verify_sha256 "${SOURCES}/glib-${VERSION}.tar.xz" "${SHA256}"
-    cd "$WORK" && tar xf "${SOURCES}/glib-${VERSION}.tar.xz"
+    cd "$WORK" && tar xf "${SOURCES}/glib-${VERSION}.tar.xz" || return 1
+    patch -d "$source_directory" -p1 < "${PACKAGES_DIR}/glib/patches/solaris-monotonic-condwait.patch" || return 1
 
     # glib's cross-compile probes (glib_cv_stack_grows, glib_cv_uscore,
     # glib_cv_have_qsort_r, ac_cv_func_posix_getpwuid_r/getgrgid_r) are
