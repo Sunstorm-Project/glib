@@ -1,16 +1,6 @@
 --- a/glib/gthread-posix.c
 +++ b/glib/gthread-posix.c
-@@ -53,6 +53,9 @@
- #include <string.h>
- #include <errno.h>
- #include <pthread.h>
-+#ifdef __sun
-+extern int solcompat_pthread_cond_timedwait_monotonic (pthread_cond_t *, pthread_mutex_t *, const struct timespec *);
-+#endif
- 
- #include <sys/time.h>
- #include <unistd.h>
-@@ -657,6 +660,8 @@
+@@ -657,6 +657,8 @@
    pthread_condattr_init (&attr);
  
  #ifdef HAVE_PTHREAD_COND_TIMEDWAIT_RELATIVE_NP
@@ -19,7 +9,7 @@
  #elif defined (HAVE_PTHREAD_CONDATTR_SETCLOCK) && defined (CLOCK_MONOTONIC)
    if G_UNLIKELY ((status = pthread_condattr_setclock (&attr, CLOCK_MONOTONIC)) != 0)
      g_thread_abort (status, "pthread_condattr_setclock");
-@@ -896,6 +901,13 @@
+@@ -896,6 +898,13 @@
      if ((status = pthread_cond_timedwait_relative_np (g_cond_get_impl (cond), g_mutex_get_impl (mutex), &ts)) == 0)
        return TRUE;
    }
