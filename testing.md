@@ -17,6 +17,7 @@ export PATH=/opt/sst/bin:/usr/bin
 export PKG_CONFIG_PATH=/opt/sst/lib/pkgconfig
 gcc -o glib-consumer recipes/glib/tests/consumer.c \
     -Wl,-R,/opt/sst/lib $(pkg-config --cflags --libs gio-2.0 gmodule-2.0 gthread-2.0)
+LD_PRELOAD= LD_LIBRARY_PATH=
 unset LD_PRELOAD LD_LIBRARY_PATH
 ./glib-consumer
 ```

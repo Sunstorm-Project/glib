@@ -1,6 +1,7 @@
 #!/usr/xpg4/bin/sh
 # Run after pkgadd. Ensure the loader resolves the installed closure itself.
 set -eu
+LD_PRELOAD= LD_LIBRARY_PATH=
 unset LD_PRELOAD LD_LIBRARY_PATH
 prefix=${SST_PREFIX:-/opt/sst}
 gio="$prefix/bin/gio"
