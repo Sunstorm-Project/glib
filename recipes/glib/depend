@@ -3,3 +3,4 @@ P SSTlibfi  libffi foreign function interface
 P SSTzlib   zlib compression library
 P SSTliconv libiconv character conversion
 P SSTgtxt   gettext internationalization
+P SSTpcre2 PCRE2 regular expressions
