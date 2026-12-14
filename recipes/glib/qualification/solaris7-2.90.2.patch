@@ -1,0 +1,41 @@
+--- a/meson.build
++++ b/meson.build
+@@ -2572,7 +2572,7 @@
+   #if _XOPEN_VERSION != _XOPEN_SOURCE
+   #error "XOPEN_SOURCE of _XOPEN_SOURCE not supported"
+   #endif'''
+-  foreach std : ['800', '700', '600']
++  foreach std : ['800', '700', '600', '500']
+     if cc.compiles(xopen_test_code, args: '-D_XOPEN_SOURCE=' + std, name: 'building with _XOPEN_SOURCE=' + std)
+       xopen_version = std
+       break
+--- a/glib/meson.build
++++ b/glib/meson.build
+@@ -427,7 +427,7 @@
+   darwin_versions : darwin_versions,
+   install : true,
+   # intl.lib is not compatible with SAFESEH
+-  link_args : [noseh_link_args, glib_link_flags, win32_ldflags],
++  link_args : [noseh_link_args, glib_link_flags, win32_ldflags, '-lrt', '-lpthread'],
+   include_directories : configinc,
+   link_with: [charset_lib, gnulib_lib],
+   dependencies : [
+--- a/gio/gtrashportal.c
++++ b/gio/gtrashportal.c
+@@ -72,6 +72,10 @@
+ g_trash_portal_trash_file (GFile   *file,
+                            GError **error)
+ {
++#ifndef O_NOFOLLOW
++  g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED, "Trash portal requires O_NOFOLLOW");
++  return FALSE;
++#else
+   char *path = NULL;
+   GUnixFDList *fd_list = NULL;
+   int fd, fd_in, errsv;
+@@ -137,4 +141,5 @@
+   g_free (path);
+
+   return ret;
++#endif
+ }
